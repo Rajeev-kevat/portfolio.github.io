@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="description" content="Rajeev Kevat — accounting, IT systems support and software projects." />
+  <title>Rajeev Kevat | Accounting, IT &amp; Software Projects</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --ink: #eef7f5;
+      --muted: #a9b8c5;
+      --line: rgba(188, 220, 225, .15);
+      --panel: rgba(15, 31, 48, .78);
+      --panel-strong: #10263a;
+      --navy: #07111f;
+      --navy-2: #0a1a2c;
+      --teal: #74e6dc;
+      --orange: #ffb86b;
+      --blue: #87a9ff;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 75% 8%, rgba(61, 128, 147, .2), transparent 26rem),
+        radial-gradient(circle at 8% 35%, rgba(255, 184, 107, .09), transparent 22rem),
+        var(--navy);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: var(--teal);
+      font: 700 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: .18em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--teal); }
+    .section { padding: 110px 0; }
+    .section-heading { max-width: 700px; margin-bottom: 42px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 830px; margin: 20px 0 22px; font-size: clamp(2.9rem, 6.2vw, 5.7rem); line-height: .96; letter-spacing: -.07em; font-weight: 800; }
+    h2 { margin: 16px 0 12px; font-size: clamp(2.1rem, 4vw, 3.8rem); line-height: 1; letter-spacing: -.055em; }
+    h3 { font-size: 1.18rem; line-height: 1.2; }
+    .lede { max-width: 670px; color: var(--muted); font-size: clamp(1.05rem, 1.7vw, 1.25rem); }
+    @keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes portrait-float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-9px) rotate(1deg); } }
+    @keyframes pipeline-flow { from { transform: translateX(-100%); } to { transform: translateX(220%); } }
+    @keyframes signal-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(116, 230, 220, .2); } 50% { box-shadow: 0 0 0 8px rgba(116, 230, 220, 0); } }
+    .hero-copy { animation: hero-rise .7s ease both; }
+    .portrait { animation: portrait-float 7s ease-in-out infinite; }
+    .has-motion .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .has-motion .reveal.is-visible { opacity: 1; transform: none; }
+    .topbar { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(18px); background: rgba(7, 17, 31, .78); border-bottom: 1px solid rgba(188, 220, 225, .1); }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 74px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.02em; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(116, 230, 220, .55); border-radius: 10px; color: var(--teal); font-size: .76rem; }
+    .nav-links { display: flex; gap: 25px; color: var(--muted); font-size: .9rem; }
+    .nav-links a:hover { color: var(--teal); }
+    .hero { min-height: 735px; display: flex; align-items: center; padding: 100px 0 90px; position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; right: -160px; bottom: -250px; width: 600px; height: 600px; border: 1px solid rgba(116, 230, 220, .18); border-radius: 50%; box-shadow: 0 0 0 55px rgba(116, 230, 220, .035), 0 0 0 110px rgba(116, 230, 220, .025); pointer-events: none; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.3fr .7fr; gap: 60px; align-items: center; }
+    .hero-copy .role { margin: 0 0 30px; color: var(--orange); font-size: 1.05rem; font-weight: 650; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(116, 230, 220, .55); border-radius: 999px; padding: 12px 18px; font-weight: 700; font-size: .9rem; transition: transform .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); background: rgba(116, 230, 220, .11); }
+    .button.primary { color: var(--navy); background: var(--teal); border-color: var(--teal); }
+    .button.primary:hover { background: #a6f4ec; }
+    .portrait-wrap { justify-self: end; position: relative; width: min(330px, 70vw); }
+    .portrait-wrap::before { content: ""; position: absolute; inset: 24px -20px -20px 20px; border: 1px solid rgba(255, 184, 107, .46); border-radius: 42% 58% 52% 48% / 48% 44% 56% 52%; transform: rotate(9deg); }
+    .portrait { position: relative; display: grid; place-items: center; aspect-ratio: 1; border: 1px solid rgba(116, 230, 220, .5); border-radius: 42% 58% 52% 48% / 48% 44% 56% 52%; background: linear-gradient(145deg, #123851, #0b1d31 72%); box-shadow: var(--shadow); overflow: hidden; }
+    .portrait::before { content: ""; position: absolute; width: 72%; height: 72%; border: 1px solid rgba(116, 230, 220, .22); border-radius: 50%; }
+    .initials { position: relative; font-size: clamp(4.5rem, 12vw, 7.4rem); font-weight: 800; letter-spacing: -.12em; color: var(--teal); margin-left: -.2em; }
+    .portrait-note { position: absolute; right: -19px; bottom: 18px; max-width: 170px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(7, 17, 31, .88); color: var(--muted); font-size: .72rem; line-height: 1.35; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 70px; max-width: 760px; }
+    .metric { padding: 17px 18px; border-left: 2px solid var(--teal); background: rgba(255, 255, 255, .035); }
+    .metric strong { display: block; color: var(--ink); font-size: 1.6rem; letter-spacing: -.05em; }
+    .metric span { color: var(--muted); font-size: .82rem; }
+    .split { display: grid; grid-template-columns: .8fr 1.2fr; gap: 75px; align-items: start; }
+    .copy p { color: var(--muted); font-size: 1.02rem; }
+    .quote { margin: 0; padding: 25px 28px; border-left: 2px solid var(--orange); background: linear-gradient(90deg, rgba(255, 184, 107, .08), transparent); color: #f8dec0; font-size: 1.1rem; }
+    .timeline { position: relative; margin-top: 30px; }
+    .timeline::before { content: ""; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 1px; background: linear-gradient(var(--teal), rgba(116, 230, 220, .05)); }
+    .experience-item { position: relative; display: grid; grid-template-columns: 165px 1fr; gap: 36px; padding: 0 0 48px 32px; }
+    .experience-item::before { content: ""; position: absolute; left: 2px; top: 8px; width: 13px; height: 13px; border: 2px solid var(--teal); border-radius: 50%; background: var(--navy); }
+    .date { color: var(--orange); font: 700 .78rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .03em; }
+    .company { color: var(--teal); font-size: .92rem; margin: -4px 0 14px; }
+    .experience-item p { color: var(--muted); margin-bottom: 12px; }
+    .experience-item ul { padding-left: 18px; margin: 0; color: var(--muted); }
+    .experience-item li { margin: 7px 0; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tag { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: #c8d7e2; font-size: .75rem; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { position: relative; min-height: 390px; display: flex; flex-direction: column; padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, rgba(16, 38, 58, .92), rgba(10, 24, 40, .68)); overflow: hidden; transition: transform .22s ease, border-color .22s ease; }
+    .project:hover { transform: translateY(-5px); border-color: rgba(116, 230, 220, .48); }
+    .project::after { content: ""; position: absolute; width: 150px; height: 150px; right: -55px; top: -55px; border: 1px solid rgba(116, 230, 220, .2); border-radius: 50%; box-shadow: 0 0 0 24px rgba(116, 230, 220, .035), 0 0 0 48px rgba(116, 230, 220, .025); }
+    .project-index { color: var(--orange); font: 700 .75rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .project h3 { max-width: 330px; margin: 50px 0 14px; font-size: 1.6rem; letter-spacing: -.04em; }
+    .project p { color: var(--muted); font-size: .94rem; }
+    .project .tag-list { margin-top: auto; }
+    .devops-panel { padding: 30px; border: 1px solid rgba(116, 230, 220, .22); border-radius: 22px; background: linear-gradient(135deg, rgba(16, 38, 58, .92), rgba(10, 24, 40, .72)); overflow: hidden; }
+    .devops-heading { display: flex; justify-content: space-between; gap: 24px; align-items: start; margin-bottom: 30px; }
+    .devops-heading h3 { margin: 12px 0 8px; font-size: 1.55rem; letter-spacing: -.04em; }
+    .devops-heading p { max-width: 560px; margin: 0; color: var(--muted); }
+    .devops-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid rgba(255, 184, 107, .32); border-radius: 999px; color: var(--orange); font: 700 .7rem ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+    .devops-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); animation: signal-pulse 2.2s ease-out infinite; }
+    .pipeline { position: relative; padding: 4px 0 0; }
+    .pipeline-rail { position: absolute; left: 8%; right: 8%; top: 23px; height: 2px; background: rgba(116, 230, 220, .16); overflow: hidden; }
+    .pipeline-progress { display: block; width: 34%; height: 100%; background: linear-gradient(90deg, transparent, var(--teal), transparent); animation: pipeline-flow 4.5s ease-in-out infinite; }
+    .pipeline-grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .pipeline-node { display: grid; justify-items: center; gap: 10px; text-align: center; font-family: inherit; }
+    .pipeline-dot { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgba(116, 230, 220, .55); border-radius: 50%; background: #0b1d31; color: var(--teal); font: 700 .75rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .pipeline-node strong { font-size: .9rem; }
+    .pipeline-node span { color: var(--muted); font-size: .78rem; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .has-motion .reveal { opacity: 1; transform: none; }
+    }
+    .skills-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .skill-group { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, rgba(16, 38, 58, .72), rgba(10, 24, 40, .52)); }
+    .skill-group h3 { display: flex; align-items: center; gap: 10px; color: var(--orange); margin-bottom: 18px; }
+    .skill-group h3::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 5px rgba(116, 230, 220, .08); }
+    .skill-clusters { display: grid; gap: 12px; }
+    .skill-cluster { padding: 14px; border: 1px solid rgba(188, 220, 225, .11); border-radius: 14px; background: rgba(7, 17, 31, .42); }
+    .cluster-label { display: block; margin-bottom: 10px; color: #90a8b8; font: 700 .68rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; }
+    .skill-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill { padding: 8px 11px; border: 1px solid rgba(116, 230, 220, .1); border-radius: 9px; background: rgba(116, 230, 220, .08); color: #d8f4f0; font-size: .84rem; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .skill:hover { transform: translateY(-2px); border-color: rgba(116, 230, 220, .4); background: rgba(116, 230, 220, .15); }
+    .education-card { display: flex; justify-content: space-between; gap: 25px; padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+    .education-card h3 { margin-bottom: 7px; }
+    .education-card p { margin: 0; color: var(--muted); }
+    .education-date { color: var(--orange); white-space: nowrap; font: 700 .78rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .contact { padding: 75px 0 95px; }
+    .contact-box { display: flex; justify-content: space-between; gap: 40px; align-items: end; padding: 42px; border: 1px solid rgba(116, 230, 220, .27); border-radius: 24px; background: radial-gradient(circle at 85% 20%, rgba(116, 230, 220, .15), transparent 24rem), var(--panel-strong); }
+    .contact-box h2 { max-width: 620px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .contact-link { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border: 1px solid rgba(188, 220, 225, .14); border-radius: 12px; background: rgba(7, 17, 31, .34); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .contact-link:hover { transform: translateY(-2px); border-color: rgba(116, 230, 220, .45); background: rgba(116, 230, 220, .08); }
+    .contact-label { color: var(--teal); font: 700 .67rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; }
+    .contact-link strong { color: var(--ink); font-size: .9rem; font-weight: 650; }
+    footer { padding: 25px 0 36px; border-top: 1px solid var(--line); color: #7f94a4; font-size: .78rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 800px) {
+      .shell { width: min(100% - 28px, 650px); }
+      .nav-links { display: none; }
+      .hero { min-height: auto; padding-top: 75px; }
+      .hero-grid, .split, .skills-wrap { grid-template-columns: 1fr; gap: 45px; }
+      .portrait-wrap { justify-self: start; width: min(260px, 70vw); }
+      .metrics { margin-top: 52px; }
+      .experience-item { grid-template-columns: 1fr; gap: 7px; padding-left: 28px; }
+      .projects { grid-template-columns: 1fr; }
+      .contact-box { align-items: start; flex-direction: column; padding: 28px; }
+      .devops-heading { flex-direction: column; }
+      .pipeline-rail { left: 6%; right: 6%; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: 2.85rem; }
+      .section { padding: 78px 0; }
+      .metrics { grid-template-columns: 1fr; }
+      .education-card, .footer-row { flex-direction: column; }
+      .education-date { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="#top"><span class="brand-mark">RK</span><span>Rajeev Kevat</span></a>
+      <div class="nav-links">
+        <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#devops">DevOps UI</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Profile / Kota, Rajasthan</span>
+          <h1>Finance-minded.<br /><span style="color:var(--teal)">Tech-curious.</span><br />Always building.</h1>
+          <p class="role">Accounting Manager · IT Systems Support · Aspiring Software Engineer</p>
+          <p class="lede">I work where numbers, systems and practical problem-solving meet—supporting accounting operations today while building software, cloud and security skills for what comes next.</p>
+          <div class="actions"><a class="button primary" href="#projects">See my work <span aria-hidden="true">↓</span></a><a class="button" href="https://www.linkedin.com/in/rajeevkevat/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div>
+          <div class="metrics"><div class="metric"><strong>2</strong><span>Featured projects</span></div><div class="metric"><strong>20+</strong><span>Skills in progress</span></div><div class="metric"><strong>2026</strong><span>BCA completion target</span></div></div>
+        </div>
+        <div class="portrait-wrap">
+          <div class="portrait" role="img" aria-label="Rajeev Kevat profile photo placeholder"><span class="initials">RK</span><span class="portrait-note">Profile photo placeholder — replace with your photo anytime.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell reveal" id="about">
+      <div class="split">
+        <div class="section-heading"><span class="eyebrow">A little context</span><h2>Making everyday work more reliable.</h2></div>
+        <div class="copy"><p>My experience started in accounting and operational support, where accuracy, clear records and dependable routines matter every day. At Divine School of Education, I now combine accounts work with IT systems support and digital record-keeping.</p><p>Alongside that work, I am pursuing a Bachelor’s degree in Information Technology through Amity Online’s BCA program, specialising in Cloud and Security in collaboration with TCS iON. My current learning path includes programming, databases, networks, cybersecurity and cloud computing.</p><blockquote class="quote">“The best systems are the ones that make the next person’s work a little easier.”</blockquote></div>
+      </div>
+    </section>
+
+    <section class="section shell reveal" id="experience">
+      <div class="section-heading"><span class="eyebrow">Experience</span><h2>A practical path from records to systems.</h2><p class="lede">Roles across accounting, IT support and consulting have shaped how I think about process, detail and useful technology.</p></div>
+      <div class="timeline">
+        <article class="experience-item"><div class="date">APR 2025 — PRESENT</div><div><h3>IT &amp; Accounts Manager</h3><div class="company">Divine School of Education</div><ul><li>Manage day-to-day computer systems, routine technical support and digital record-keeping.</li><li>Handle branch accounting work including fee collection, ledgers and financial documentation.</li><li>Support the shift from manual records to more organised digital processes.</li></ul><div class="tag-list"><span class="tag">IT systems support</span><span class="tag">Microsoft Excel</span><span class="tag">Accounting operations</span></div></div></article>
+        <article class="experience-item"><div class="date">MAR 2023 — MAR 2025</div><div><h3>Accounting Manager</h3><div class="company">Divine School of Education</div><ul><li>Worked with a four-member team on financial records, fee and cash tracking, ledgers and reporting.</li><li>Helped move daily work into accounting software and improve process consistency.</li><li>Contributed to a reported 25% improvement in operational efficiency and 40% reduction in errors.</li></ul><div class="tag-list"><span class="tag">Financial reporting</span><span class="tag">Budgeting</span><span class="tag">Team management</span></div></div></article>
+        <article class="experience-item"><div class="date">MAR 2022 — JUN 2023</div><div><h3>Management Consultant</h3><div class="company">Global Institute of Technology</div><ul><li>Reviewed institutional processes and prepared practical, data-based recommendations.</li><li>Supported cross-functional coordination and helped teams keep key initiatives moving.</li><li>Built early experience in structured problem-solving, communication and process improvement.</li></ul><div class="tag-list"><span class="tag">Process review</span><span class="tag">Data-driven thinking</span><span class="tag">Agile collaboration</span></div></div></article>
+        <article class="experience-item"><div class="date">JAN 2021 — APR 2022</div><div><h3>Management Consultant — part-time &amp; internship</h3><div class="company">Global Institute of Technology</div><ul><li>Learned the basics of consulting through process observation, team coordination and research support.</li><li>Practised turning day-to-day observations into clear notes, recommendations and follow-up actions.</li></ul><div class="tag-list"><span class="tag">Research</span><span class="tag">Communication</span><span class="tag">Problem-solving</span></div></div></article>
+      </div>
+    </section>
+
+    <section class="section shell reveal" id="projects">
+      <div class="section-heading"><span class="eyebrow">Selected projects</span><h2>Learning by making.</h2><p class="lede">Two hands-on projects where I have applied web development fundamentals to real-world workflows and user needs.</p></div>
+      <div class="projects">
+        <article class="project"><span class="project-index">01 / ONGOING · MAY 2026</span><h3>School ERP — School Management System</h3><p>A working foundation for a web-based school ERP bringing student records, academics, attendance, examinations, fees, staff, events, certificates, audit logs and encrypted backup/restore into one platform. Advanced workflows remain part of the ongoing roadmap.</p><div class="tag-list"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">Prisma</span></div></article>
+        <article class="project"><span class="project-index">02 / PERSONAL PROJECT · 2026</span><h3>Online Education LMS</h3><p>A responsive online education platform built to present degree programmes and specialisations. I added a browser-based demo authentication flow and an admin inquiry panel while focusing on clear navigation and practical responsive layouts.</p><div class="tag-list"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Local storage</span><span class="tag">Responsive UI</span></div></article>
+      </div>
+    </section>
+
+    <section class="section shell reveal" id="devops">
+      <div class="devops-panel">
+        <div class="devops-heading"><div><span class="eyebrow">Build flow</span><h3>A simple DevOps-inspired way of working</h3><p>This is a visual design element for the portfolio—not a claim of a live deployment pipeline. It reflects a practical habit: plan clearly, build carefully, check the work and keep improving.</p></div><span class="devops-badge">continuous learning</span></div>
+        <div class="pipeline" aria-label="Plan, build, secure and ship workflow">
+          <div class="pipeline-rail"><span class="pipeline-progress"></span></div>
+          <div class="pipeline-grid"><div class="pipeline-node"><div class="pipeline-dot">01</div><strong>Plan</strong><span>Clarify the need</span></div><div class="pipeline-node"><div class="pipeline-dot">02</div><strong>Build</strong><span>Make it practical</span></div><div class="pipeline-node"><div class="pipeline-dot">03</div><strong>Secure</strong><span>Check the details</span></div><div class="pipeline-node"><div class="pipeline-dot">04</div><strong>Improve</strong><span>Learn and iterate</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell reveal" id="skills">
+      <div class="split"><div class="section-heading"><span class="eyebrow">Toolkit</span><h2>Skills I use and keep developing.</h2><p class="lede">A growing mix of technology, finance and people skills.</p></div><div class="skills-wrap"><div class="skill-group"><h3>Technical toolkit</h3><div class="skill-clusters"><div class="skill-cluster"><span class="cluster-label">01 / Core languages</span><div class="skill-cloud"><span class="skill">Python Programming</span><span class="skill">C Programming</span><span class="skill">Java Programming</span></div></div><div class="skill-cluster"><span class="cluster-label">02 / Web development</span><div class="skill-cloud"><span class="skill">HTML &amp; Semantic Markup</span><span class="skill">CSS &amp; Responsive Design</span><span class="skill">JavaScript Development</span><span class="skill">React.js Development</span><span class="skill">Next.js &amp; App Router</span><span class="skill">TypeScript Development</span></div></div><div class="skill-cluster"><span class="cluster-label">03 / Data, cloud &amp; security</span><div class="skill-cloud"><span class="skill">PostgreSQL Database</span><span class="skill">Prisma ORM</span><span class="skill">Cloud Computing</span><span class="skill">Network Security</span><span class="skill">Cybersecurity Fundamentals</span></div></div></div></div><div class="skill-group"><h3>Professional strengths</h3><div class="skill-clusters"><div class="skill-cluster"><span class="cluster-label">01 / Finance &amp; reporting</span><div class="skill-cloud"><span class="skill">Financial Accounting</span><span class="skill">Financial Reporting &amp; Analysis</span><span class="skill">Budget Planning</span><span class="skill">Advanced Microsoft Excel</span></div></div><div class="skill-cluster"><span class="cluster-label">02 / Operations &amp; collaboration</span><div class="skill-cloud"><span class="skill">Process Improvement</span><span class="skill">Team Leadership</span><span class="skill">Problem Solving</span><span class="skill">Professional Communication</span></div></div></div></div></div></div>
+    </section>
+
+    <section class="section shell reveal" id="education">
+      <div class="section-heading"><span class="eyebrow">Education</span><h2>Building the next layer.</h2></div>
+      <div class="education-card"><div><h3>Bachelor’s degree in Information Technology</h3><p>Amity Online BCA · Cloud &amp; Security specialisation · In collaboration with TCS iON</p></div><div class="education-date">JAN 2024 — DEC 2026</div></div>
+    </section>
+
+    <section class="contact shell reveal" id="contact"><div class="contact-box"><div><span class="eyebrow">Let’s connect</span><h2>Interested in practical technology and better systems?</h2><p class="lede">The fastest way to reach me is through LinkedIn, email or Instagram.</p><div class="contact-links"><a class="contact-link" href="mailto:amitywalaraj@gmail.com"><span class="contact-label">Email</span><strong>amitywalaraj@gmail.com</strong></a><a class="contact-link" href="https://www.instagram.com/amitywalaraj/" target="_blank" rel="noreferrer"><span class="contact-label">Instagram</span><strong>@amitywalaraj</strong></a></div></div><a class="button primary" href="https://www.linkedin.com/in/rajeevkevat/" target="_blank" rel="noreferrer">Open LinkedIn ↗</a></div></section>
+  </main>
+  <footer><div class="shell footer-row"><span>© 2026 Rajeev Kevat</span><span>Built around real work, real learning and useful systems.</span></div></footer>
+  <script>
+    (() => {
+      document.body.classList.add('has-motion');
+      const revealItems = document.querySelectorAll('.reveal');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -32px' });
+      revealItems.forEach((item) => observer.observe(item));
+    })();
+  </script>
+</body>
+</html>
